@@ -21,7 +21,8 @@ M5Canvas canvas(&display);
 
 MODULE_2RELAY RELAY;
 
-void drwaRect() {
+void drwaRect()
+{
     canvas.fillSprite(0);
     canvas.drawString("Module AC 2Relay", 160, 20);
     canvas.drawString("A REVERSE", 220, 80);
@@ -39,7 +40,8 @@ void drwaRect() {
     canvas.pushSprite(0, 0);
 }
 
-void setup() {
+void setup()
+{
     M5.begin();  // Init M5Stack.  初始化M5Stack
     while (!RELAY.begin(&Wire, SDA, SCL, MODULE_2RELAY_ADDR)) {
         Serial.println("AC 2RELAY INIT ERROR");
@@ -58,7 +60,8 @@ void setup() {
 
 uint8_t mode = 0;
 
-bool delayBtn(unsigned long start) {
+bool delayBtn(unsigned long start)
+{
     while (1) {
         M5.update();
         if (M5.BtnA.wasPressed()) {
@@ -79,7 +82,8 @@ bool delayBtn(unsigned long start) {
     }
 }
 
-void loop() {
+void loop()
+{
     switch (mode) {
         case 0:
             RELAY.setAllRelay(true);
@@ -97,15 +101,13 @@ void loop() {
             break;
         case 1:
             for (uint8_t i = 0; i < 2; i++) {
-                while (!delayBtn(millis()))
-                    ;
+                while (!delayBtn(millis()));
                 if (mode != 1) break;
                 RELAY.setRelay(i, true);
                 drwaRect();
             }
             for (uint8_t i = 0; i < 2; i++) {
-                while (!delayBtn(millis()))
-                    ;
+                while (!delayBtn(millis()));
                 if (mode != 1) break;
                 RELAY.setRelay(i, false);
                 drwaRect();

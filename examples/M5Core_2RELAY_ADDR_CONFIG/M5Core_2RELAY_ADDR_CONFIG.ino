@@ -21,7 +21,8 @@ M5Canvas canvas(&display);
 
 MODULE_2RELAY RELAY;
 
-void setup() {
+void setup()
+{
     M5.begin();  // Init M5Stack.  初始化M5Stack
     while (!RELAY.begin(&Wire, SDA, SCL, MODULE_2RELAY_ADDR)) {
         Serial.println("AC 2RELAY INIT ERROR");
@@ -42,7 +43,8 @@ void setup() {
     canvas.pushSprite(0, 0);
 }
 
-void loop() {
+void loop()
+{
     if (M5.BtnA.wasPressed()) {
         if (RELAY.setDeviceAddr(0x66)) {
             canvas.drawString("Success!", 160, 200);
